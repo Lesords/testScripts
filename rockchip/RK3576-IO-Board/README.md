@@ -311,11 +311,40 @@ cat /sys/kernel/debug/rknpu/load
 摄像头型号：
 ```bash
 Raspberry Pi Camera Module 3
+Raspberry Pi Camera Module 2
 ```
+注：2026-12 月后的固件支持 `Camera Module 2`
 
 环境依赖
 ```bash
 sudo apt install -y gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-base
+```
+
+环境配置（2026-12 后的新固件需要手动配置，摄像头才能生效）
+```bash
+# 编辑配置文件
+vim /boot/armbianEnv.txt
+
+# 修改 overlay 为以下内容
+## 左侧支持 V2 摄像头
+overlays=rk3576-cam0-rpi-v2
+## 左侧支持 V3 摄像头
+overlays=rk3576-cam0-rpi-v3
+## 上方支持 V2 摄像头
+overlays=rk3576-cam1-rpi-v2
+## 上方支持 V3 摄像头
+overlays=rk3576-cam1-rpi-v3
+## 注：不同位置的摄像头可以两两组合，如下所示
+overlays=rk3576-cam0-rpi-v3 rk3576-cam1-rpi-v3
+```
+
+摄像头扫描
+```bash
+# cam0 - 左侧 CSI1
+i2cdetect -r -y 5
+
+# cam1 - 上方 CSI2
+i2cdetect -r -y 6
 ```
 
 抓取图片

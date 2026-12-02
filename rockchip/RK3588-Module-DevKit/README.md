@@ -728,6 +728,19 @@ paplay --server=$PS /root/test.mp3
 
 ### LoRa 测试 (WM1302, mini-PCIe)
 
+DVT 版本需要手动拉低 `I2C_SWITCH_CTL`，i2c 才会正常识别到 lora 模块
+```bash
+# 拉低 I2C_SWITCH_CTL 引脚
+cd /sys/class/gpio/
+echo 125 > ./export
+echo out > ./gpio125/direction
+echo 0 > ./gpio125/value
+
+# 扫描 lora 设备
+i2cdetect -r -y 7
+```
+
+模块测试命令
 ```bash
 # 克隆仓库
 git clone https://github.com/Lesords/sx1302_hal.git -b feat/recomputer-industrial-rk3588 --depth=3

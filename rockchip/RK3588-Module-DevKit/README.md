@@ -198,14 +198,28 @@ cat $H/fan1_input
 
 ## 蜂鸣器
 
+引脚信息
+```bash
+# EVT
 BUZZER = GPIO3_D0(gpiochip3 line 24,纯 GPIO 无硬件 PWM)。
+
+# DVT
+BUZZER = GPIO4_C6(gpiochip4 line 22,纯 GPIO 无硬件 PWM)。
+```
 
 ```bash
 # libgpiod v2(gpioset --version 区分:1.6.x=v1,2.x=v2)
-# 打开
+# EVT
+## 打开
 gpioset -c gpiochip3 24=1
-# 关闭
+## 关闭
 gpioset -c gpiochip3 24=0
+
+# DVT
+## 打开
+gpioset -c gpiochip4 22=1
+## 关闭
+gpioset -c gpiochip4 22=0
 ```
 
 ## LED 灯

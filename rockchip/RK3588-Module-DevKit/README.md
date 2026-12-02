@@ -517,7 +517,10 @@ sudo apt install -y gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-pl
 扫描摄像头
 ```bash
 # cam0 - 右边
+## EVT
 i2cdetect -r -y 2
+## DVT
+i2cdetect -r -y 3
 
 # cam1 - 左边
 i2cdetect -r -y 7

@@ -37,6 +37,7 @@
     - [DI](#di)
     - [DO](#do)
     - [RS485 / RS232 测试 (CH344L)](#rs485--rs232-测试-ch344l)
+    - [CAN 测试 (MCP2518FD)](#can-测试-mcp2518fd)
 
 ## EMMC 刷入步骤
 
@@ -916,3 +917,44 @@ echo "rs232 test" > /dev/ttyACM0
 注意：
 - RS232 和 RS485 都无须配置波特率
 - RS232 需要接地，RS485 可以不需要接地
+
+### CAN 测试
+
+芯片型号：`MCP2518FD`
+
+```bash
+# 安装工具
+sudo apt install can-utils
+
+# PC 端配置并启动 CAN 节点（Linux 主机）
+sudo ip link set can0 up type can bitrate 500000
+
+# 设备端启动 can（rk3588）
+sudo ip link set can0 type can bitrate 500000 dbitrate 2000000 fd on
+sudo ip link set can0 up
+
+# 查看状态
+ip -details link show can0
+# 期望 state ERROR-ACTIVE
+
+# 测试收发
+candump can0
+cansend can0 141#9C.00.00.00.00.00.00.00
+
+# 关闭 can 接口
+sudo ip link set can0 down
+
+# 查看中断信息
+cat /proc/interrupts | grep -i spi
+```
+
+回环测试
+```bash
+# 使能回环
+sudo ip link set can0 type can bitrate 500000 dbitrate 2000000 fd on loopback on
+sudo ip link set can0 up
+
+# 自发自收
+candump can0 -n 1 &
+cansend can0 141#9C.00.00.00.00.00.00.11
+```

@@ -859,23 +859,44 @@ ping -I enx52af5d2e88d8 www.baidu.com
 
 引脚信息
 ```bash
-DI_1 - GPIO1_D7_u - 31 -> 63
-DI_2 - GPIO1_B7_u - 15 -> 47
+GPIO1 base -> 32
+
+# EVT
+DI_1 - GPIO1_D7_u - 31 -> GPIO63
+DI_2 - GPIO1_B7_u - 15 -> GPIO47
+
+# DVT
+DI_1 - GPIO1_C1_z - 17 -> GPIO49
+DI_2 - GPIO1_C0_z - 16 -> GPIO48
 ```
 
 控制方法
 ```bash
-# DI_1
+# EVT
+## DI_1
 cd /sys/class/gpio
 echo 63 > ./export
 echo in > ./gpio63/direction
 cat ./gpio63/value
 
-# DI_2
+## DI_2
 cd /sys/class/gpio
 echo 47 > ./export
 echo in > ./gpio47/direction
 cat ./gpio47/value
+
+# DVT
+## DI_1
+cd /sys/class/gpio
+echo 49 > ./export
+echo in > ./gpio49/direction
+cat ./gpio49/value
+
+## DI_2
+cd /sys/class/gpio
+echo 48 > ./export
+echo in > ./gpio48/direction
+cat ./gpio48/value
 ```
 
 注：默认为 1，有外部供电时为 0
@@ -884,23 +905,44 @@ cat ./gpio47/value
 
 引脚信息
 ```bash
-DO_1 - GPIO1_D6_u - 30 -> 62
-DO_2 - GPIO1_B6_u - 14 -> 46
+GPIO1 base -> 32
+
+# EVT
+DO_1 - GPIO1_D6_u - 30 -> GPIO62
+DO_2 - GPIO1_B6_u - 14 -> GPIO46
+
+# DVT
+DO_1 - GPIO1_C2_d - 18 -> GPIO50
+DO_2 - GPIO1_C3_d - 19 -> GPIO51
 ```
 
 控制方法
 ```bash
-# DO_1
+# EVT
+## DO_1
 cd /sys/class/gpio
 echo 62 > ./export
 echo out > ./gpio62/direction
 echo 1 > ./gpio62/value
 
-# DO_2
+## DO_2
 cd /sys/class/gpio
 echo 46 > ./export
 echo out > ./gpio46/direction
 echo 1 > ./gpio46/value
+
+# DVT
+## DO_1
+cd /sys/class/gpio
+echo 50 > ./export
+echo out > ./gpio50/direction
+echo 1 > ./gpio50/value
+
+## DO_2
+cd /sys/class/gpio
+echo 51 > ./export
+echo out > ./gpio51/direction
+echo 1 > ./gpio51/value
 ```
 
 注：默认不导通，输出为 1 时导通，无法输出高电平

@@ -260,6 +260,9 @@ I2C4 @0x21,16 路,INT = GPIO1_D5_d(Pin 112)。全部线名(= 功能):
 | P06 | RS485_1_120R_EN | RS485_1 端接 | P16 | 4G Module_Select | |
 | P07 | RS485_2_120R_EN | RS485_2 端接 | P17 | ACT_LED | 指示 LED |
 
+>EVT 和 DVT 的 PCA9535 芯片挂载在不同的 I2C 总线上，EVT 在 I2C4，DVT 在 I2C5。
+
+EVT
 ```bash
 # 确认芯片型号
 cat /sys/bus/i2c/devices/4-0021/name
@@ -269,6 +272,7 @@ gpiodetect | grep 4-0021
 
 # 查看引脚信息
 gpioinfo -c gpiochip6
+# 查看引脚状态
 cat /sys/kernel/debug/gpio | grep -i 4-0021 -A 18
 
 # 根据名字来查看引脚信息
@@ -279,6 +283,28 @@ gpioinfo HP_CTL_H
 gpioget -c <pca9535的gpiochip> 12
 ## 写 P12
 gpioset -c <pca9535的gpiochip> 12=1
+```
+
+DVT
+```bash
+# 确认芯片型号
+cat /sys/bus/i2c/devices/5-0021/name
+
+# 查看引脚信息
+gpioinfo -c gpiochip6
+# 查看引脚状态
+cat /sys/kernel/debug/gpio | grep -i 5-0021 -A 18
+
+# 根据名字来查看引脚信息
+gpioinfo HP_CTL_H
+
+# 读写
+## 读 P12
+gpioget -c <pca9535的gpiochip> 12
+gpioget -c gpiochip6 12
+## 写 P12
+gpioset -c <pca9535的gpiochip> 12=1
+gpioset -c gpiochip6 12=1
 ```
 
 ## eeprom

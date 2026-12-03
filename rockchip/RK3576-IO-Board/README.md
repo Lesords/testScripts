@@ -478,6 +478,22 @@ bluetoothctl info <MAC>
 bluetoothctl info D0:67:94:74:3F:CD
 ```
 
+例子
+```bash
+# 蓝牙音箱连接步骤
+## 扫描附近的蓝牙设备
+bluetoothctl --timeout 15 -- scan on
+
+## 配对、信任、连接
+bluetoothctl power on
+bluetoothctl pair E0:76:D0:DB:FC:24
+bluetoothctl trust E0:76:D0:DB:FC:24
+bluetoothctl connect E0:76:D0:DB:FC:24
+
+## 设置系统默认输出为蓝牙音箱
+pactl set-default-sink bluez_output.E0:76:D0:DB:FC:24
+```
+
 ## 蓝牙音频测试步骤
 
 ```bash

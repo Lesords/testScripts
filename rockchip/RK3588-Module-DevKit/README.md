@@ -311,6 +311,13 @@ timeout -s INT 1 gpioset -c gpiochip6 12=1
 
 注：`timeout -s INT 1` 是避免命令阻塞，1 秒后自动退出。
 
+查看中断状态
+```bash
+# 查看中断状态
+cat /proc/interrupts | grep -i 5-0021
+```
+注：中断只有当引脚输入状态发生变化时才会触发，输出状态变化不会触发中断
+
 ## eeprom
 
 ```bash

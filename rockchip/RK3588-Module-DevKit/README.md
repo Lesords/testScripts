@@ -211,16 +211,18 @@ BUZZER = GPIO4_C6(gpiochip4 line 22,纯 GPIO 无硬件 PWM)。
 # libgpiod v2(gpioset --version 区分:1.6.x=v1,2.x=v2)
 # EVT
 ## 打开
-gpioset -c gpiochip3 24=1
+timeout -s INT 1 gpioset -c gpiochip3 24=1
 ## 关闭
-gpioset -c gpiochip3 24=0
+timeout -s INT 1 gpioset -c gpiochip3 24=0
 
 # DVT
 ## 打开
-gpioset -c gpiochip4 22=1
+timeout -s INT 1 gpioset -c gpiochip4 22=1
 ## 关闭
-gpioset -c gpiochip4 22=0
+timeout -s INT 1 gpioset -c gpiochip4 22=0
 ```
+
+注：`timeout -s INT 1` 是避免命令阻塞，1 秒后自动退出。
 
 ## LED 灯
 
@@ -282,7 +284,7 @@ gpioinfo HP_CTL_H
 ## 读 P12
 gpioget -c <pca9535的gpiochip> 12
 ## 写 P12
-gpioset -c <pca9535的gpiochip> 12=1
+timeout -s INT 1 gpioset -c <pca9535的gpiochip> 12=1
 ```
 
 DVT
@@ -303,9 +305,11 @@ gpioinfo HP_CTL_H
 gpioget -c <pca9535的gpiochip> 12
 gpioget -c gpiochip6 12
 ## 写 P12
-gpioset -c <pca9535的gpiochip> 12=1
-gpioset -c gpiochip6 12=1
+timeout -s INT 1 gpioset -c <pca9535的gpiochip> 12=1
+timeout -s INT 1 gpioset -c gpiochip6 12=1
 ```
+
+注：`timeout -s INT 1` 是避免命令阻塞，1 秒后自动退出。
 
 ## eeprom
 
@@ -318,9 +322,9 @@ cat /sys/bus/i2c/devices/6-0050/eeprom | hexdump -C
 
 # 写保护引脚(GPIO0_C6_u)
 ## 拉低解锁
-gpioset -c gpiochip0 22=0
+timeout -s INT 1 gpioset -c gpiochip0 22=0
 ## 拉低锁定
-gpioset -c gpiochip0 22=1
+timeout -s INT 1 gpioset -c gpiochip0 22=1
 
 # 写入测试(写入后再读,应看到内容变化)
 echo -n "rk35xx01B0" > /sys/bus/i2c/devices/6-0050/eeprom
@@ -329,6 +333,8 @@ echo -n "rk35xx01B0" > /sys/bus/i2c/devices/6-0050/eeprom
 printf '\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff' | \
   dd of=/sys/bus/i2c/devices/6-0050/eeprom
 ```
+
+注：`timeout -s INT 1` 是避免命令阻塞，1 秒后自动退出。
 
 ## 看门狗
 
@@ -767,6 +773,7 @@ echo 0 > ./gpio125/value
 
 # 扫描 lora 设备
 i2cdetect -r -y 7
+# 预期结果：0x39 有应答
 ```
 
 模块测试命令

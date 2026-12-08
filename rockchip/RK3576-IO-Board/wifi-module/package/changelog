@@ -1,0 +1,5 @@
+v2.2.3.94-2.tar.gz
+- 针对 BT test FCC 时跳频时会出现无数据包的问题，更新了可以进行修改发包问题改善后的 BT FW
+
+v2.2.3.94-1.tar.gz
+- 解决了蓝牙定频 fail, fail 的点是：BT EDR 3DH1 DTM PRBS9 LVL3 CH78 BZ

@@ -102,6 +102,8 @@ ums 0 mmc 0
 # 然后会在主机中挂载 emmc 分区内容，使用对应的工具刷写固件到 emmc 分区
 ```
 
+参考资料：https://software-dl.ti.com/processor-sdk-linux/esd/AM62X/latest/exports/docs/linux/How_to_Guides/Target/How_to_emmc_boot.html
+
 ### EMMC 内容清空
 
 适用场景
@@ -371,8 +373,11 @@ cat in_voltage7_raw
 
 HDMI 状态查看
 ```bash
+# 查看显示器的连接状态
+cat /sys/class/drm/card*-HDMI-A-1/status
+
 # 显示器 EDID 报的可用模式
-cat /sys/class/drm/card0-HDMI-A-1/modes
+cat /sys/class/drm/card*-HDMI-A-1/modes
 
 # 查看虚拟分辨率
 cat /sys/class/graphics/fb0/virtual_size

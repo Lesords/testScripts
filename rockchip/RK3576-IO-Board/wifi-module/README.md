@@ -32,20 +32,23 @@ cd v2.2.3.94/
 sudo ./install.sh
 ```
 
-## 驱动适配
+## 手动部署步骤
+
+### 驱动适配
 
 ```bash
-# 拷贝驱动
-scp ./driver/wq_wlan.ko root@10.0.0.154:/lib/modules/6.1.115-vendor-rk35xx
+# 拷贝驱动到设备中
+scp ./driver/wq_wlan.ko root@<IP_ADDRESS>:/lib/modules/6.1.115-vendor-rk35xx
+# 注：不同的版本的内核路径可能不同，查看内核路径：echo /lib/modules/$(uname -r)
 
 # 进入目标板
 depmod -a
 
 # 拷贝固件
-scp ./firmwares/wq9201_* root@10.0.0.154:/lib/firmware
+scp ./firmwares/wq9201_* root@<IP_ADDRESS>:/lib/firmware
 
 # 拷贝配置文件
-scp ./configs/wq_wlan_settings.ini root@10.0.0.154:/lib/firmware
+scp ./configs/wq_wlan_settings.ini root@<IP_ADDRESS>:/lib/firmware
 
 # 禁用冲突驱动（否则 wlan 驱动无法加载）
 echo "blacklist btsdio" > /etc/modprobe.d/blacklist-aic8800.conf
@@ -68,15 +71,14 @@ sed -i 's|hciattach[^>]*|btattach -B /dev/ttyS4 -N -P h4 -S 1500000 |g' /usr/bin
 btattach -B /dev/ttyS4 -N -P h4 -S 1500000 &
 ```
 
-## 定频测试步骤
+### 定频相关工具
 
-环境依赖
 ```bash
 # 拷贝定频固件
-scp ./firmwares/定频/wq9201_* root@10.0.0.154:/lib/firmware
+scp ./firmwares/定频/wq9201_* root@<IP_ADDRESS>:/lib/firmware
 
 # 拷贝工具
-scp ./tools/ioctl_app root@10.0.0.154:/usr/bin
+scp ./tools/ioctl_app root@<IP_ADDRESS>:/usr/bin
 
 # 默认不加载驱动（新版驱动支持重新加载，所以可以不需要禁用）
 echo "blacklist wq_wlan" >> /etc/modprobe.d/blacklist.conf
@@ -84,6 +86,24 @@ echo "blacklist wq_wlan" >> /etc/modprobe.d/blacklist.conf
 # 拷贝脚本
 scp ./scripts/* root@10.0.0.247:/root
 ```
+
+## 定频测试步骤
+
+### 自动化脚本
+
+```bash
+cd /root
+
+# 以定频模式重新加载驱动
+./load_ko.sh
+
+# 进入定频模式
+./start.sh
+```
+
+注：默认使用 root 账号
+
+### 手动执行命令
 
 测试命令
 

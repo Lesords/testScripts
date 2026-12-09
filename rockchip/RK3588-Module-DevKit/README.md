@@ -8,6 +8,7 @@
 - [EMMC 刷入步骤](#emmc-刷入步骤)
 - [SSH 服务](#ssh-服务)
 - [设备状态](#设备状态)
+- [低功耗模式](#低功耗模式)
 - [压力测试](#压力测试)
 - [eMMC 健康状态](#emmc-健康状态)
 - [NPU 测试](#npu-测试)
@@ -72,6 +73,21 @@ cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq
 
 # CPU 节点
 cd /sys/devices/system/cpu
+```
+
+## 低功耗模式
+
+```bash
+# 浅睡眠
+echo freeze > /sys/power/state
+# 注：浅睡眠功耗较高
+
+# 深睡眠
+echo mem > /sys/power/state
+# 注：深睡眠目前 armbian 系统不支持
+
+# 休眠
+echo disk > /sys/power/state
 ```
 
 ## 压力测试

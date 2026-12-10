@@ -409,6 +409,13 @@ sudo sh -c "echo 'c' > /proc/sysrq-trigger"
 
 ## 双 RTC 测试
 
+I2C 总线分布
+
+| 版本 | 核心板 | 底板 |
+| ---- | ------ | ---- |
+| EVT  | i2c6   | i2c4 |
+| DVT  | i2c6   | i2c5 |
+
 ```bash
 # 最简读法(无需安装包)
 for r in rtc0 rtc1; do echo -n "$r: "; cat /sys/class/rtc/$r/date; cat /sys/class/rtc/$r/time; done

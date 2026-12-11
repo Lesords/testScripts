@@ -11,6 +11,7 @@
 - [eeprom](#eeprom)
 - [压力测试步骤](#压力测试步骤)
 - [eMMC 老化测试](#emmc-老化测试)
+- [eMMC 速度测试](#emmc-速度测试)
 - [GPU 测试步骤](#gpu-测试步骤)
 - [NPU 测试步骤](#npu-测试步骤)
 - [CSI 摄像头](#csi-摄像头)
@@ -187,6 +188,43 @@ stress_test.sh
 ```bash
 ./stress_test.sh
 ```
+
+## eMMC 速度测试
+
+工具安装
+```bash
+sudo apt install fio -y
+```
+
+查看 eMMC 总线配置
+```bash
+cat /sys/kernel/debug/mmc0/ios
+```
+
+写入测试
+```bash
+# 方法一
+dd if=/dev/zero of=test bs=1024M count=4 oflag=direct conv=fdatasync
+# Or
+gnudd if=/dev/zero of=test bs=1024M count=4 oflag=direct conv=fdatasync
+
+# 方法二
+fio --name=wr --filename=test --rw=write --bs=8M --ioengine=libaio \
+    --iodepth=32 --direct=1 --size=4G --group_reporting
+```
+
+读取测试
+```bash
+# 方法一
+dd if=test of=/dev/null bs=1024M count=4 iflag=direct
+# Or
+gnudd if=test of=/dev/null bs=1024M count=4 iflag=direct
+
+# 方法二
+fio --name=rd --filename=test --rw=read --bs=8M --ioengine=libaio \
+    --iodepth=32 --direct=1 --size=4G --group_reporting
+```
+注：先测试写入在测试读取，否则文件不存在
 
 ## eMMC 老化测试
 

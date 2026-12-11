@@ -12,7 +12,8 @@
     - [手动执行命令](#手动执行命令)
 - [定频参数介绍](#定频参数介绍)
 - [FAQ](#faq)
-    - [驱动加载失败问题](#驱动加载失败问题)
+    - [驱动加载失败之 Invalid parameters](#驱动加载失败之-invalid-parameters)
+    - [驱动加载失败之 Invalid module format](#驱动加载失败之-invalid-module-format)
     - [蓝牙定频方法](#蓝牙定频方法)
     - [蓝牙定频 fail 问题](#蓝牙定频-fail-问题)
     - [蓝牙定频无数据包问题](#蓝牙定频无数据包问题)
@@ -39,9 +40,10 @@ c1cd675e5eb46025eef89862fa8b0f1d  ./wq9201_oem_1_1_0366.bin
 
 ```bash
 # 拷贝 package/v2.2.3.94.tar.gz 到目标板 /root 目录下
+scp ./package/v2.2.3.94-*.tar.gz root@<IP_ADDRESS>:/root
 
 # 解压
-tar zxvf ./v2.2.3.94.tar.gz
+tar zxvf ./v2.2.3.94-*.tar.gz
 
 # 进入解压目录
 cd v2.2.3.94/
@@ -213,7 +215,7 @@ cancel
 
 ## FAQ
 
-### 驱动加载失败问题
+### 驱动加载失败之 Invalid parameters
 
 问题描述
 
@@ -226,6 +228,18 @@ ERROR: count not insert module /lib/modules/6.1.115-vendor-rk35xx/wq_wlan.ko: In
 ```bash
 cd /lib/modules/6.1.115-vendor-rk35xx/
 objcopy --remove-section=.BTF wq_wlan.ko
+```
+
+### 驱动加载失败之 Invalid module format
+
+问题描述
+```bash
+insmod: ERROR: could not insert module /lib/modules/6.1.172-vendor-rk35xx/wq_wlan.ko: Invalid module format
+```
+
+解决方法
+```bash
+rm /lib/modules/$(uname -r)/wq_wlan.ko
 ```
 
 ### 蓝牙定频方法

@@ -15,6 +15,7 @@
     - [驱动加载失败之 Invalid parameters](#驱动加载失败之-invalid-parameters)
     - [驱动加载失败之 Invalid module format](#驱动加载失败之-invalid-module-format)
     - [蓝牙定频方法](#蓝牙定频方法)
+    - [WiFi 定频 fail 问题](#wifi-定频-fail-问题)
     - [蓝牙定频 fail 问题](#蓝牙定频-fail-问题)
     - [蓝牙定频无数据包问题](#蓝牙定频无数据包问题)
 
@@ -115,6 +116,8 @@ cd /root
 
 # 以定频模式重新加载驱动
 ./load_ko.sh
+# 注意：默认的启动脚本中参数是 fw_sys=5，用于支持蓝牙定频
+# 如果测试 WiFi 定频的话需要避免蓝牙干扰，需要将 fw_sys=5 改为 fw_sys=1
 
 # 进入定频模式
 ./start.sh
@@ -262,6 +265,26 @@ FwBt:   /lib/firmware/wq9201_fw_bt_1_1_mp.bin
 
 定频模式需要先在设备中使用 load_ko.sh 脚本加载驱动。
 然后断开串口连接，在上位机软件中选择对应的串口开始初始化即可
+```
+
+### WiFi 定频 fail 问题
+
+问题描述
+```bash
+CE 认证自适应测试不合格，软件里面的灵敏度拉到 -75 了还是打不断
+```
+
+解决方法
+```bash
+把 fw_sys=5 为 fw_sys=1，重新加载驱动即可
+
+# 修改方法一：
+将 wq_wlan_settings.ini 配置文件中的 fw_sys=5 改为 fw_sys=1
+
+# 修改方法二：
+在 load_ko.sh 脚本中将 insmod 命令中的 fw_sys=5 改为 fw_sys=1
+
+原因：避免蓝牙干扰
 ```
 
 ### 蓝牙定频 fail 问题

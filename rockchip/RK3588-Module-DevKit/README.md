@@ -815,7 +815,11 @@ git clone https://github.com/Lesords/sx1302_hal.git -b feat/recomputer-industria
 cd sx1302_hal
 make
 
-# 运行
+# 测试方法一：单独测试 spi 通讯
+cd packet_forwarder/
+../libloragw/test_loragw_com -d /dev/spidev0.0
+
+# 测试方法二：启动 packet forwarder 验证完整链路
 cd packet_forwarder/
 sudo ./lora_pkt_fwd -c global_conf.json.sx1250.US915
 # Or

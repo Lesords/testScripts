@@ -1,7 +1,7 @@
 # RK3588-Module-DevKit (reComputer Industrial RK3588)
 
-> 板卡:RK3588J SoM + 工业 EVT 载板。
-> 固件:armbian vendor 内核 6.1.172,板型 `Recomputer-rk3588-industrial`(GNOME 桌面)。
+> 板卡：RK3588J SoM + Industrial 载板。
+> 固件：armbian vendor 内核 6.1.172，板型 `recomputer-industrial-rk3588`(GNOME 桌面)。
 
 ## 目录
 
@@ -355,6 +355,16 @@ echo -n "rk35xx01B0" > /sys/bus/i2c/devices/6-0050/eeprom
 # 清空
 printf '\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff' | \
   dd of=/sys/bus/i2c/devices/6-0050/eeprom
+
+# 参考测试命令
+## 写入 D5 版本 board code
+printf 'rk35xx01B0'        | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=0  conv=notrunc
+## 写入 D4 版本 board code
+printf 'rk35xx01B1'        | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=0  conv=notrunc
+## 写入第一个网口的 mac 地址
+printf 'b8:ae:1f:00:00:5a' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=32 conv=notrunc
+## 写入第二个网口的 mac 地址
+printf 'b8:ae:1f:00:00:5b' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=64 conv=notrunc
 ```
 
 注：`timeout -s INT 1` 是避免命令阻塞，1 秒后自动退出。
@@ -569,6 +579,11 @@ cat /sys/class/drm/card*-DP-1/status
 摄像头型号：Raspberry Pi Camera Module 3
 SKU：114993028
 商品链接：https://www.seeedstudio.com/Raspberry-Pi-Camera-3-p-5574.html
+
+传感器型号：IMX219
+摄像头型号：Raspberry Pi Camera Module 2
+SKU: 113990214
+商品链接：https://www.seeedstudio.com/Raspberry-Pi-Camera-Module-V2.html
 ```
 
 环境依赖
@@ -576,8 +591,32 @@ SKU：114993028
 sudo apt install -y gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-base
 ```
 
+设备树配置
+```bash
+# 编辑配置文件
+vim /boot/armbianEnv.txt
+# 注：armbianEnv.txt 里只能有一行 overlays=
+
+# 修改 overlay 为以下内容（四选二组合）
+## 左边 - V2 摄像头
+overlays=rk3588-cam1-rpi-v2
+## 左边 - V3 摄像头
+overlays=rk3588-cam1-rpi-v3
+## 右边 - V2 摄像头
+overlays=rk3588-cam0-rpi-v2
+## 右边 - V3 摄像头
+overlays=rk3588-cam0-rpi-v3
+
+## 注：不同位置的摄像头可以两两组合，如下所示
+overlays=rk3588-cam1-rpi-v3 rk3588-cam0-rpi-v3
+```
+
+注：12 月 21 日后的固件默认关闭摄像头，需要手动配置设备树才能使用，并且可以支持两个版本摄像头
+
 扫描摄像头
 ```bash
+# 当模组处于下方时，左边是 CSI1(cam1), 右边 CSI0(cam0)
+
 # cam0 - 右边
 ## EVT
 i2cdetect -r -y 2

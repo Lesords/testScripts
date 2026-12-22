@@ -365,9 +365,29 @@ printf 'rk35xx01B1'        | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=
 printf 'b8:ae:1f:00:00:5a' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=32 conv=notrunc
 ## 写入第二个网口的 mac 地址
 printf 'b8:ae:1f:00:00:5b' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=64 conv=notrunc
+
+## 清理 board code 内容
+head -c 10 /dev/zero | tr '\0' '\377' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=0 conv=notrunc
+## 清理第一个网口 mac 地址
+head -c 17 /dev/zero | tr '\0' '\377' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=32 conv=notrunc
+## 清理第二个网口 mac 地址
+head -c 17 /dev/zero | tr '\0' '\377' | dd of=/sys/bus/i2c/devices/6-0050/eeprom bs=1 seek=64 conv=notrunc
 ```
 
 注：`timeout -s INT 1` 是避免命令阻塞，1 秒后自动退出。
+
+uboot 阶段清理 board code 内容
+
+```bash
+gpio clear 22
+
+i2c dev 6
+# 清理 board code 内容
+i2c mw 0x50 0x0.2 0xff a
+# 回读 eeprom 内容
+i2c md 0x50 0x0.2 10
+reset
+```
 
 ## 看门狗
 

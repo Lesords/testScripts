@@ -1,4 +1,4 @@
-# BeagleBoneBlack-Wireless2 测试文档
+# BeagleBoneBlackWireless2 测试文档
 
 ## 目录
 

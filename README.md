@@ -8,7 +8,8 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| [beaglebadge/](beaglebadge/) | BeagleBadge / Beaglebone 启动、调试、RF、低功耗和外设测试。 |
+| [beagleboard/BeagleBadge/](beagleboard/BeagleBadge/) | BeagleBadge / Beaglebone 启动、调试、RF、低功耗和外设测试。 |
+| [beagleboard/BeagleBoneBlackWireless2/](beagleboard/BeagleBoneBlackWireless2/) | BeagleBone Black Wireless 2 刷机、JTAG 调试和外设测试。 |
 | [rockchip/RK3576-IO-Board/](rockchip/RK3576-IO-Board/) | RK3576 IO Board 刷机、压力、GPU/NPU、显示、蓝牙和 RTC 测试。 |
 | [rockchip/RK3576-RFE-PRO/](rockchip/RK3576-RFE-PRO/) | RK3576 RFE-PRO 环境配置、eeprom、GPU 和音频测试。 |
 | [rockchip/RK3588-Module-DevKit/](rockchip/RK3588-Module-DevKit/) | reComputer Industrial RK3588 刷机、压力、NPU/GPU 和外设接口测试。 |

@@ -10,6 +10,8 @@
 | --- | --- |
 | [beaglebadge/](beaglebadge/) | BeagleBadge / Beaglebone 启动、调试、RF、低功耗和外设测试。 |
 | [rockchip/RK3576-IO-Board/](rockchip/RK3576-IO-Board/) | RK3576 IO Board 刷机、压力、GPU/NPU、显示、蓝牙和 RTC 测试。 |
+| [rockchip/RK3576-RFE-PRO/](rockchip/RK3576-RFE-PRO/) | RK3576 RFE-PRO 环境配置、eeprom、GPU 和音频测试。 |
+| [rockchip/RK3588-Module-DevKit/](rockchip/RK3588-Module-DevKit/) | reComputer Industrial RK3588 刷机、压力、NPU/GPU 和外设接口测试。 |
 | [reCamera/](reCamera/) | reCamera 设备访问、OTA、压力测试、HaLow 驱动和定频测试。 |
 | [raspberrypi/InwayConnect-CM5/](raspberrypi/InwayConnect-CM5/) | CM5 载板驱动、接口、传感器、电源和压力测试。 |
 | [raspberrypi/reComputer-R22/](raspberrypi/reComputer-R22/) | reComputer R22 Ubuntu 适配、PCIe overlay、GPIO 和网口工具。 |

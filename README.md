@@ -8,12 +8,12 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| [InwayConnect-CM5/](InwayConnect-CM5/) | CM5 载板驱动、接口、传感器、电源和压力测试。 |
 | [beaglebadge/](beaglebadge/) | BeagleBadge / Beaglebone 启动、调试、RF、低功耗和外设测试。 |
 | [rockchip/RK3576-IO-Board/](rockchip/RK3576-IO-Board/) | RK3576 IO Board 刷机、压力、GPU/NPU、显示、蓝牙和 RTC 测试。 |
 | [reCamera/](reCamera/) | reCamera 设备访问、OTA、压力测试、HaLow 驱动和定频测试。 |
-| [reComputer-R22/](reComputer-R22/) | reComputer R22 Ubuntu 适配、PCIe overlay、GPIO 和网口工具。 |
-| [recomputer-R21/](recomputer-R21/) | reComputer R21 Ubuntu 适配说明和配置文件参考。 |
+| [raspberrypi/InwayConnect-CM5/](raspberrypi/InwayConnect-CM5/) | CM5 载板驱动、接口、传感器、电源和压力测试。 |
+| [raspberrypi/reComputer-R22/](raspberrypi/reComputer-R22/) | reComputer R22 Ubuntu 适配、PCIe overlay、GPIO 和网口工具。 |
+| [raspberrypi/recomputer-R21/](raspberrypi/recomputer-R21/) | reComputer R21 Ubuntu 适配说明和配置文件参考。 |
 | [XIAO-RP2350/](XIAO-RP2350/) | RP2350 powman 低功耗示例。 |
 | [XIAO-RA4M1/](XIAO-RA4M1/) | XIAO RA4M1 DFU 固件资源。 |
 | [micropython/](micropython/) | Blink、RGB、ADC、OLED 等 MicroPython 示例。 |

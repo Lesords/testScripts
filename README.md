@@ -6,21 +6,36 @@
 
 ## 目录说明
 
-| 路径 | 内容 |
-| --- | --- |
-| [beagleboard/BeagleBadge/](beagleboard/BeagleBadge/) | BeagleBadge / Beaglebone 启动、调试、RF、低功耗和外设测试。 |
-| [beagleboard/BeagleBoneBlackWireless2/](beagleboard/BeagleBoneBlackWireless2/) | BeagleBone Black Wireless 2 刷机、JTAG 调试和外设测试。 |
-| [rockchip/RK3576-IO-Board/](rockchip/RK3576-IO-Board/) | RK3576 IO Board 刷机、压力、GPU/NPU、显示、蓝牙和 RTC 测试。 |
-| [rockchip/RK3576-RFE-PRO/](rockchip/RK3576-RFE-PRO/) | RK3576 RFE-PRO 环境配置、eeprom、GPU 和音频测试。 |
-| [rockchip/RK3588-Module-DevKit/](rockchip/RK3588-Module-DevKit/) | reComputer Industrial RK3588 刷机、压力、NPU/GPU 和外设接口测试。 |
-| [reCamera/](reCamera/) | reCamera 设备访问、OTA、压力测试、HaLow 驱动和定频测试。 |
-| [raspberrypi/InwayConnect-CM5/](raspberrypi/InwayConnect-CM5/) | CM5 载板驱动、接口、传感器、电源和压力测试。 |
-| [raspberrypi/reComputer-R22/](raspberrypi/reComputer-R22/) | reComputer R22 Ubuntu 适配、PCIe overlay、GPIO 和网口工具。 |
-| [raspberrypi/recomputer-R21/](raspberrypi/recomputer-R21/) | reComputer R21 Ubuntu 适配说明和配置文件参考。 |
-| [xiao/XIAO-RP2350/](xiao/XIAO-RP2350/) | RP2350 powman 低功耗示例。 |
-| [xiao/XIAO-RA4M1/](xiao/XIAO-RA4M1/) | XIAO RA4M1 DFU 固件资源。 |
-| [xiao/Debugger_test_seeeduino/](xiao/Debugger_test_seeeduino/) | Seeed XIAO 系列 PlatformIO 上传和调试测试工程。 |
-| [micropython/](micropython/) | Blink、RGB、ADC、OLED 等 MicroPython 示例。 |
+### beagleboard/
+
+- [BeagleBadge/](beagleboard/BeagleBadge/) — 启动、调试、RF、低功耗和外设测试。
+- [BeagleBoneBlackWireless2/](beagleboard/BeagleBoneBlackWireless2/) — 刷机、JTAG 调试和外设测试。
+
+### rockchip/
+
+- [RK3576-IO-Board/](rockchip/RK3576-IO-Board/) — 刷机、压力、GPU/NPU、显示、蓝牙和 RTC 测试。
+- [RK3576-RFE-PRO/](rockchip/RK3576-RFE-PRO/) — 环境配置、eeprom、GPU 和音频测试。
+- [RK3588-Module-DevKit/](rockchip/RK3588-Module-DevKit/) — reComputer Industrial RK3588 刷机、压力、NPU/GPU 和外设接口测试。
+
+### reCamera/
+
+- [reCamera/](reCamera/) — 设备访问、OTA、压力测试、HaLow 驱动和定频测试。
+
+### raspberrypi/
+
+- [InwayConnect-CM5/](raspberrypi/InwayConnect-CM5/) — CM5 载板驱动、接口、传感器、电源和压力测试。
+- [reComputer-R22/](raspberrypi/reComputer-R22/) — Ubuntu 适配、PCIe overlay、GPIO 和网口工具。
+- [recomputer-R21/](raspberrypi/recomputer-R21/) — Ubuntu 适配说明和配置文件参考。
+
+### xiao/
+
+- [XIAO-RP2350/](xiao/XIAO-RP2350/) — RP2350 powman 低功耗示例。
+- [XIAO-RA4M1/](xiao/XIAO-RA4M1/) — XIAO RA4M1 DFU 固件资源。
+- [Debugger_test_seeeduino/](xiao/Debugger_test_seeeduino/) — Seeed XIAO 系列 PlatformIO 上传和调试测试工程。
+
+### micropython/
+
+- [micropython/](micropython/) — Blink、RGB、ADC、OLED 等 MicroPython 示例。
 
 ## 快速使用
 
